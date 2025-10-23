@@ -1,0 +1,98 @@
+<div class="clientes-page">
+  <h2>Clientes</h2>
+
+  <mat-accordion>
+    <mat-expansion-panel hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon fontIcon="person"></mat-icon> Clic para crear nuevo cliente
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <section class="form-section">
+        <h3>Nuevo Cliente</h3>
+        <form [formGroup]="form" (ngSubmit)="crearCliente()">
+          <div class="form-row">
+            <label>Nombre* 
+              <input formControlName="nombre" required />
+            </label>
+
+            <label>Teléfono 
+              <input formControlName="telefono" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Email 
+              <input type="email" formControlName="email" />
+            </label>
+
+            <label>NIT 
+              <input formControlName="NIT" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Dirección 
+              <input formControlName="direccion" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Latitud 
+              <input type="number" step="any" formControlName="latitud" />
+            </label>
+
+            <label>Longitud 
+              <input type="number" step="any" formControlName="longitud" />
+            </label>
+          </div>
+
+          <button type="submit" [disabled]="submitting" class="btn-guardar">
+            Guardar Cliente
+          </button>
+        </form>
+
+        <div *ngIf="error" class="error">{{ error }}</div>
+      </section>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <button (click)="CargarRegistros()" [disabled]="submitting" class="btn-consultar">
+    Consultar
+  </button>
+
+  <section class="list-section">
+    <h3>Lista de Clientes</h3>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Coordenadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of clientes">
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.direccion || '—' }}</td>
+            <td>{{ c.telefono || '—' }}</td>
+            <td>{{ c.email || '—' }}</td>
+            <td>
+              <span *ngIf="c.latitud && c.longitud">
+                {{ c.latitud }}, {{ c.longitud }}
+              </span>
+              <span *ngIf="!c.latitud">—</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

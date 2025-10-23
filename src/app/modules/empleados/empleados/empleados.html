@@ -1,0 +1,74 @@
+<div class="empleados-page">
+  <h2>Empleados</h2>
+
+  <mat-accordion>
+    <mat-expansion-panel hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon aria-hidden="false" aria-label="Empleado icon" fontIcon="group"></mat-icon>
+          {{ editingEmpleadoId ? 'Editar empleado' : 'Crear nuevo empleado' }}
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <section class="form-section">
+        <h3>{{ editingEmpleadoId ? 'Editar Empleado' : 'Nuevo Empleado' }}</h3>
+        <form [formGroup]="form" (ngSubmit)="saveEmpleado()">
+
+          <label>Código*</label>
+          <input formControlName="codigo" />
+
+          <label>Nombre*</label>
+          <input formControlName="nombre" />
+
+          <label>ID Puesto*</label>
+          <input type="number" formControlName="idPuesto" />
+
+          <label>Teléfono</label>
+          <input formControlName="telefono" />
+
+          <label>Email</label>
+          <input formControlName="email" />
+
+          <label>Activo</label>
+          <select formControlName="activo">
+            <option [value]="true">Sí</option>
+            <option [value]="false">No</option>
+          </select>
+
+          <button type="submit" [disabled]="submitting">
+            {{ editingEmpleadoId ? 'Actualizar' : 'Guardar Empleado' }}
+          </button>
+
+          <button type="button" *ngIf="editingEmpleadoId" (click)="cancelEdit()">Cancelar</button>
+        </form>
+
+        <div *ngIf="error" class="error">{{ error }}</div>
+      </section>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <button (click)="CargarRegistrosemp()" [disabled]="submitting" class="button_consultar">Consultar</button>
+
+  <section class="list-section">
+    <h3>Lista de Empleados</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>ID Puesto</th>
+          <th>Teléfono</th>
+          <th>Email</th>
+          <th>Activo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of empleados">
+          <td>{{ e.idEmpleado }}</td>
+          <td>{{ e.codigo }}</td>
+           <td>{{ e.nombre }}</td>
+           <td>{{ e.idPuesto }}</td>
+          <td>{{ e.telefono }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.activo }}</td>

@@ -1,0 +1,145 @@
+.reportes-page {
+  font-family: Arial, sans-serif;
+  padding: 1.5rem;
+  background: #f5f7fb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado */
+h2 {
+  color: #000209;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+/* Sección de técnicos */
+.empleados {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 1rem;
+}
+
+.empleados ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.empleados li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem 0;
+  border-bottom: 1px solid #e0e7ff;
+}
+
+.empleado-nombre {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Botones */
+.btn-ver-visitas,
+.btn-descargar {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.btn-ver-visitas {
+  background-color: #0288d1;
+}
+
+.btn-ver-visitas:hover {
+  background-color: #0277bd;
+  transform: scale(1.05);
+}
+
+.btn-descargar {
+  background-color: #43a047;
+}
+
+.btn-descargar:hover {
+  background-color: #2e7d32;
+  transform: scale(1.05);
+}
+
+/* Contenedor scrollable para resultados */
+.resultados-container {
+  flex: 1; /* ocupa todo el espacio disponible */
+  overflow-y: auto;
+  max-height: calc(100vh - 220px); /* ajusta según el tamaño de header + técnicos */
+  padding-right: 5px; /* para evitar que la scrollbar tape contenido */
+}
+
+/* Resultados individuales */
+.resultados {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .5rem;
+}
+
+.card-header h4 {
+  color: #1e3a8a;
+  font-size: 1.1rem;
+}
+
+/* Tabla con scroll interno */
+.table-container {
+  overflow-x: auto;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #1976d2;
+  color: white;
+  padding: 6px;
+  font-weight: 600;
+}
+
+td {
+  padding: 6px;
+  border-bottom: 1px solid #ddd;
+}
+
+.resuelto {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.pendiente {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}

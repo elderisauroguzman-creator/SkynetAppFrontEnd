@@ -1,0 +1,20 @@
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <h2>Skynet</h2>
+    <nav>
+      <a routerLink="/dashboard/home" routerLinkActive="active">Home</a>
+      <a routerLink="/dashboard/clientes" routerLinkActive="active" *ngIf="user.rol == 'admin'">Clientes</a>
+      <a routerLink="/dashboard/visitas"  routerLinkActive="active">Visitas</a>
+      <a routerLink="/dashboard/reportes" routerLinkActive="active"*ngIf="user.rol === 'admin' || user.rol === 'supervisor'">Reportes</a>
+      <a routerLink="/dashboard/empleados" routerLinkActive="active"*ngIf="user.rol == 'admin'">Empleados</a>
+      <a (click)="logout()">Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+<footer class="footer">
+  <span>© {{ currentYear }} Skynet Servicios Tecnicos — Todos los derechos reservados</span>
+</footer>

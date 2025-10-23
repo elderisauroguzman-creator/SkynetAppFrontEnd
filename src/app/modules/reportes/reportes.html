@@ -1,0 +1,51 @@
+<div class="reportes-page">
+  <h2><mat-icon fontIcon="assignment" aria-hidden="false"></mat-icon> Reportes - Visitas por Técnico</h2>
+
+  <!-- Sección de técnicos -->
+  <div class="empleados">
+    <h3>Técnicos</h3>
+    <ul>
+      <li *ngFor="let e of empleados">
+        <span class="empleado-nombre">{{ e.nombre }}</span>
+        <button class="btn-ver-visitas" (click)="verVisitas(e)">Ver visitas</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Contenedor scrollable para resultados -->
+  <div class="resultados-container">
+    <div class="resultados" *ngFor="let bucket of visitasPorTecnico">
+      <div class="card-header">
+        <h4>{{ bucket.empleado.nombre }} ({{ bucket.visitas.length }})</h4>
+        <button class="btn-descargar" (click)="descargarCSV(bucket.visitas, 'reporte_' + bucket.empleado.nombre + '.csv')">
+          Descargar CSV
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th>Incidencia</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let v of bucket.visitas">
+              <td>{{ v.idVisita }}</td>
+              <td>{{ v.cliente || v.idCliente }}</td>
+              <td>{{ v.fechaVisita ? (v.fechaVisita | date:'short') : 'Fecha no definida' }}</td>
+              <td>{{ v.incidencia }}</td>
+              <td [ngClass]="v.solventado ? 'resuelto' : 'pendiente'">
+                {{ v.solventado ? 'Resuelto' : 'Pendiente' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

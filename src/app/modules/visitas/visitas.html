@@ -1,0 +1,106 @@
+<div class="visitas-page">
+  <h2>Visitas Técnicas</h2>
+
+  <mat-accordion>
+    <mat-expansion-panel hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+         <mat-icon fontIcon="event"></mat-icon> Clic para crear visita
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <section class="crear">
+        <h3>Agendar visita</h3>
+        <form [formGroup]="form" (ngSubmit)="crearVisita()">
+          <div class="form-row">
+            <label>Cliente
+              <select formControlName="idCliente">
+                <option [value]="null">-- Seleccione --</option>
+                <option *ngFor="let c of clientes" [value]="c.id">{{ c.nombre }}</option>
+              </select>
+            </label>
+
+            <label>Técnico
+              <select formControlName="idEmpleado">
+                <option [value]="null">-- Seleccione --</option>
+                <option *ngFor="let t of empleados" [value]="t.idEmpleado">{{ t.nombre }}</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Fecha y hora
+              <input type="datetime-local" formControlName="fechaVisita" />
+            </label>
+
+            <label>Prioridad
+              <select formControlName="prioridad">
+                <option [value]="1">Alta</option>
+                <option [value]="2">Media</option>
+                <option [value]="3">Baja</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Incidencia
+            <textarea formControlName="incidencia"></textarea>
+          </label>
+
+          <label>Costo
+            <input type="number" formControlName="costoServicio" />
+          </label>
+
+          <button type="submit" [disabled]="loading" class="btn-guardar">Guardar Nueva visita</button>
+        </form>
+      </section>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <button (click)="CargarRegistrosv()" [disabled]="submitting" class="btn-consultar">Consultar</button>
+
+  <section class="lista">
+    <h3>Visitas agendadas</h3>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Técnico</th>
+            <th>Fecha</th>
+            <th>Incidencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+            <th>Ubicación de finalización</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of listaVisitas">
+            <td>{{ v.idVisita }}</td>
+            <td>{{ v.cliente || v.idCliente }}</td>
+            <td>{{ v.empleado || v.idEmpleado }}</td>
+            <td>{{ v.fechaVisita | date:'short' }}</td>
+            <td>{{ v.incidencia }}</td>
+            <td>{{ v.solventado ? 'Resuelto' : 'Pendiente' }}</td>
+            <td>
+              <button class="btn-egreso" (click)="registrarEgreso(v)" [disabled]="v.solventado">Egreso</button>
+              <button class="btn-mapa" *ngIf="v.latitud && v.longitud"
+                      (click)="abrirMaps({ id: v.idCliente, nombre: v.cliente, latitud: v.latitud, longitud: v.longitud })">
+                Mapa Cliente
+              </button>
+            </td>
+            <td>
+              <button class="btn-mapa" *ngIf="v.latitudVisita && v.longitudVisita"
+                      (click)="abrirMaps({ id: v.idVisita, nombre: v.cliente, latitud: v.latitudVisita, longitud: v.longitudVisita })">
+                Ubic. Finalización
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </section>
+</div>
