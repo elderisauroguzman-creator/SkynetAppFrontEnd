@@ -26,7 +26,7 @@ export class VisitaService {
 
   constructor(private http: HttpClient) {}
 
-  // ✅ Obtener todas las visitas
+  // Obtener todas las visitas
   getVisitas(idEmpleado: number): Observable<Visita[]> {
   return this.http.get<Visita[]>(`${this.baseUrl}/tecnico/${idEmpleado}`);
 }
@@ -35,42 +35,42 @@ export class VisitaService {
   return this.http.get<Visita[]>(`${this.baseUrl}`);
 }
 
-  // ✅ Obtener una visita por ID
+  // Obtener una visita por ID
   getVisitaById(id: number): Observable<Visita> {
     return this.http.get<Visita>(`${this.baseUrl}/${id}`);
   }
 
-  // ✅ Crear nueva visita
+  // Crear nueva visita
   createVisita(visita: Visita): Observable<Visita> {
     return this.http.post<Visita>(this.baseUrl+"/planificar", visita);
   }
 
-  // ✅ Actualizar visita existente
+  // Actualizar visita existente
   updateVisita(id: number, visita: Visita): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}`, visita);
   }
 
-  // ✅ Eliminar visita
+  //  Eliminar visita - no implementada aun
   deleteVisita(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
-  // ✅ Listar clientes (para seleccionar en creación/edición de visita)
+  // Listar clientes (para seleccionar en creación/edición de visita)
   getClientes(): Observable<any[]> {
     return this.http.get<any[]>(this.clientesUrl);
   }
 
-  // ✅ Crear nuevo cliente
+  // Crear nuevo cliente
   createCliente(cliente: any): Observable<any> {
     return this.http.post<any>(this.clientesUrl, cliente);
   }
 
-  // ✅ Obtener visitas asignadas a un técnico
+  // Obtener visitas asignadas a un técnico
   getVisitasPorTecnico(idEmpleado: number): Observable<Visita[]> {
   return this.http.get<Visita[]>(`${this.baseUrl}/tecnico/${idEmpleado}`);
 }
 
-  // ✅ Generar reporte de visitas (puede devolver PDF o JSON según backend)
+  // Generar reporte de visitas (puede devolver PDF o JSON según backend)
   getReporteVisitas(): Observable<any> {
     return this.http.get(`${this.baseUrl}/reporte`, { responseType: 'blob' });
   }

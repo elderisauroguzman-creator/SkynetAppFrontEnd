@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = environment.apiAuthUrl; // ⚠️ Cambia este puerto por el de tu AuthService
+  private apiUrl = environment.apiAuthUrl; // 
 
   constructor(private http: HttpClient) {}n: any
 

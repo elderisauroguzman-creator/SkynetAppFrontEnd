@@ -11,7 +11,7 @@ import { Router, RouterModule, RouterOutlet } from '@angular/router';
 export class DashboardComponent implements OnInit {
 
   public user = JSON.parse(localStorage.getItem("user") || '{}');
-  public currentYear: number = new Date().getFullYear(); // ✅ valor asignado
+  public currentYear: number = new Date().getFullYear(); 
 
   constructor(private router: Router) {}
 

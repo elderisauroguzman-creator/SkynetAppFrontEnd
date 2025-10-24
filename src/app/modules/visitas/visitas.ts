@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatIconModule} from '@angular/material/icon';
-// Asegúrate de que FormGroup esté importado
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms'; 
 import { VisitaService } from '../../core/services/visita.service';
 import { ClienteService } from '../../core/services/cliente.service';
@@ -24,7 +23,7 @@ export class VisitasComponent implements OnInit {
   clientes: Cliente[] = [];
   empleados: Empleado[] = [];
 
-  form: FormGroup; // Declaración sin inicializar
+  form: FormGroup;
   
   loading = false;
   error = '';
@@ -32,15 +31,14 @@ submitting: any;
   listaVisitas: Visita[];
 
   constructor(
-    private fb: FormBuilder, //  'fb' se declara aquí (línea 37)
+    private fb: FormBuilder, //  'fb' 
     private visitaSvc: VisitaService,
     private clienteSvc: ClienteService,
     private empleadoSvc: EmpleadoService
   ) {
-    // 2. ✅ CORRECCIÓN: Inicialización movida DENTRO del constructor
-    // Usar 'this.fb' aquí es seguro.
+
     this.form = this.fb.group({
-      // Asegúrate de usar 'null' o 'undefined' consistentemente
+   
       idCliente: [null, Validators.required],
       idEmpleado: [null, Validators.required],
       fechaVisita: ['', Validators.required],
@@ -71,8 +69,7 @@ loadVisitas() {
     },
     error: err => {
       console.error('Error cargando visitas', err);
-      this.listaVisitas = []; // opcional: limpiar la lista si hay error
-    }
+      this.listaVisitas = []; 
   });
 
 
@@ -83,7 +80,7 @@ crearVisita() {
   this.loading = true;
   this.error = '';
 
-  // Construimos el objeto Visita
+  // objeto Visita
   const pay: Visita = {
     idCliente: this.form.value.idCliente!,
     idEmpleado: this.form.value.idEmpleado!,
@@ -99,10 +96,10 @@ crearVisita() {
   // Llamada al servicio
   this.visitaSvc.createVisita(pay).subscribe({
     next: () => {
-      // Reseteamos el formulario a valores iniciales
+    
       this.form.reset({ prioridad: 3, costoServicio: 0 });
       this.loading = false;
-      // Recargamos las visitas para actualizar la tabla
+
       this.loadVisitas();
     },
     error: (err) => {
@@ -133,7 +130,7 @@ registrarEgreso(v: Visita) {
   }
 
   navigator.geolocation.getCurrentPosition(pos => {
-    // ✅ Aquí creamos el payload usando la interfaz importada
+   
     const payload: EgresoPayload = {
       latitudVisita: pos.coords.latitude,
       longitudVisita: pos.coords.longitude,
@@ -146,7 +143,7 @@ registrarEgreso(v: Visita) {
     this.visitaSvc.registrarEgreso(v.idVisita!, payload)
       .subscribe({
         next: () => {
-          // Actualizamos la lista de visitas para reflejar el cambio
+          // lista de visitas para reflejar el cambio
           this.loadVisitas();
         },
         error: e => console.error('Error en registrarEgreso', e)

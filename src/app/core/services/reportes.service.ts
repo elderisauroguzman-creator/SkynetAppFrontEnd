@@ -12,17 +12,17 @@ export class ReportesService {
 
   constructor(private http: HttpClient) {}
 
-  // 🔹 Obtener visitas por técnico
+  //Obtener visitas por técnico
   getVisitasPorTecnico(idTecnico: number): Observable<Visita[]> {
     return this.http.get<Visita[]>(`${this.baseUrl}/tecnico/${idTecnico}`);
   }
 
-  // 🔹 Obtener todas las visitas (para reporte general)
+  //Obtener todas las visitas (para reporte general)
   getTodasLasVisitas(): Observable<Visita[]> {
     return this.http.get<Visita[]>(this.baseUrl);
   }
 
-  // 🔹 Generar reporte PDF (si lo implementas en backend)
+  // Generar reporte PDF - sin implementar por ahora
   descargarReportePDF(): Observable<Blob> {
     return this.http.get(`${this.baseUrl}/reporte`, { responseType: 'blob' });
   }
