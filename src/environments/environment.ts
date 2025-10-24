@@ -1,7 +1,7 @@
 ﻿export const environment = {
   production: false,
-  apiAuthUrl: 'https://authservice-production-4987.up.railway.app/api/auth/login',       // AuthService
-  apiBusinessUrl: 'https://businessservice-production.up.railway.app',   // BusinessService
+  apiAuthUrl: 'http://localhost:5023/api/auth/login',       // AuthService
+  apiBusinessUrl: 'http://localhost:5030/api',   // BusinessService
    appName: 'SkynetApp',
   version: '1.0.0',
 };
